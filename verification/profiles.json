@@ -1,0 +1,11 @@
+{
+  "exceptional_kernels": 17,
+  "individual_ballot_weights": 2773816,
+  "internal_zero_kernels": 331,
+  "kernels": 388,
+  "m_minus_one_condorcet_profiles": 71,
+  "m_way_condorcet_profiles": 1924,
+  "nonspan_score_kernels": 1883,
+  "profiles": 3965,
+  "recoverable_score_kernels": 752
+}

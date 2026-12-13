@@ -1,0 +1,50 @@
+{
+  "status": "SOLVED",
+  "headline": "The first question of ICML 2025 Micha–Varsamis §7, for the precise §2 exact-table experiment and objectives of §§4–5.",
+  "theorems": [
+    "Improvement.positional_all",
+    "Improvement.condorcet_classification",
+    "Improvement.Band.bandwidth_threshold"
+  ],
+  "lean_files": [
+    "lean/Feedback.lean",
+    "lean/Positional.lean",
+    "lean/Winners.lean",
+    "lean/Alternating.lean",
+    "lean/Columns.lean",
+    "lean/Exceptional.lean",
+    "lean/Small.lean",
+    "lean/Guarantees.lean",
+    "lean/ScoreGame.lean",
+    "lean/Transport.lean",
+    "lean/Bandwidth.lean",
+    "lean/Unscaled.lean",
+    "lean/Probes.lean"
+  ],
+  "verify_cmd": "bash verification/replay.sh",
+  "scope": "Fixed common known rank kernel. Positional maximizer or fixed known priority; strict Condorcet promise. Not the separate questions on heterogeneous, strategic or hybrid feedback.",
+  "lean_version": "4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "cold_modules": 12,
+  "axioms_checked": 108,
+  "cold_exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

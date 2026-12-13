@@ -1,0 +1,241 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}\usepackage{lmodern}
+\else
+  \usepackage{unicode-math}
+\fi
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{RGB}{19,70,96}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Identifying Voting Winners from Improvement Feedback},
+  pdfauthor={Yuanhongde Wang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}[1][Proof]{\par\noindent\textit{#1.}\ }{\unskip\nobreak\hfill$\square$\par}
+\newcommand{\Prob}{\mathop{\rm Pr}\nolimits}
+\newcommand{\B}{\operatorname{Borda}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}[1]{\mathbf{1}\{#1\}}
+\newcommand{\win}{\operatorname{win}}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2.5pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.045}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Identifying Voting Winners\\[2pt]from Improvement Feedback\par}
+\vspace{8pt}
+{\large Yuanhongde Wang}\quad\href{https://orcid.org/0009-0002-0915-1481}{0009-0002-0915-1481}
+\end{center}
+\begin{abstract}
+A voter queried about a candidate returns someone up to $t$ ranks higher, according to a known distribution, or returns that candidate if ranked first. Suppose we know the exact response probabilities. For every $t$ and every such kernel, a positional score maximizer is identifiable precisely when the score vector lies in the span of the constant vector, plurality and the incoming column masses. Outside this span the best worst-case success probability is $1/m$, where $m$ is the number of candidates. For the strict Condorcet winner the same bound holds unless Borda belongs to that span. In the exceptional case, the sharp probability is $1/(m-1)$ for $m\ge4$ and $1$ for smaller elections. The exception can occur exactly when $m\le4t-1$. Two alternating sums of six ballots cancel every feedback entry while preserving a nonzero change in a majority cycle. These results answer the first question in Section~7 of Micha and Varsamis (ICML 2025).
+\end{abstract}
+
+\section{The experiment}
+
+Suppose candidate $a$ is presented to a voter. If $a$ is not that voter's first choice, the voter returns a candidate placed up to $t$ ranks higher. The distribution of the returned rank is known and depends only on the rank of $a$. Micha and Varsamis \cite[\S7, p.~9]{mv} ask whether their negative identification results extend to all $t$ for general feedback distributions. We answer this question for both families of rules studied in their paper.
+
+Let $M$ be a set of $m\ge2$ candidates. Write a ballot as a bijection $\sigma:M\to\{1,\ldots,m\}$ assigning ranks to candidates, with rank one best. A profile $D$ is a probability distribution on ballots. Fix $1\le t<m$ and a known nonnegative row-stochastic matrix $p$ with $p_{11}=1$. For $i>1$ we require
+\[
+ p_{ij}=0 \qquad\text{unless}\qquad \max(1,i-t)\le j<i.
+\]
+As in the formal definition of \cite[\S2]{mv}, zeros inside the band are allowed. The motivation in \cite[\S1.1]{mv} describes probabilities decreasing with distance, but the stated axioms impose no such monotonicity. The observation and the associated rank statistic are
+\begin{equation}\label{eq:observation}
+ Q_{uv}(D)=\E_{\sigma\sim D}\,p_{\sigma(u),\sigma(v)},
+ \qquad P_i=\sum_{j>i}p_{ji}.
+\end{equation}
+Thus $u$ is queried, $v$ is returned, $Q_{aa}$ is the first-place share of $a$, and $P_m=0$. The input to the algorithm is the entire matrix $Q(D)$, not a random sample. All comparisons between indistinguishable profiles use one and the same $p$.
+
+A positional rule maximizes $\E_D s_{\sigma(a)}$, where $s_1\ge\cdots\ge s_m$ and $s_1>s_m$. Any maximizer is acceptable, or a fixed known priority order selects one. We exclude tie-breaking that consults the hidden profile. For the other objective the instance is promised to have a strict Condorcet winner, a candidate $a$ with $\Prob_D[\sigma(a)<\sigma(b)]>1/2$ for every $b\ne a$. Its uniqueness means that failure to identify it also prevents exact computation of any Condorcet-consistent rule.
+
+\section{Sharp guarantees}
+
+Call $s$ \emph{visible} if $s\in\operatorname{span}\{\mathbf{1},e_1,P\}$, where $e_i$ denotes the $i$th standard basis vector. After subtracting $s_m$ from each entry, this is just
+\begin{equation}\label{eq:visible}
+ s_i=\lambda P_i\qquad(2\le i\le m)
+\end{equation}
+for some real $\lambda$. The formulation has no division by a possibly zero column mass. Write $B_i=m-i$ for the Borda vector.
+
+\begin{theorem}\label{thm:main}
+For fixed $m,t,p$, the optimal worst-case success probabilities of randomized algorithms are as follows:
+\[
+\begin{array}{llc}
+\text{Objective} &\text{Condition}&\text{Success}\\ \hline
+\text{Positional maximizer}&s\text{ visible}&1\\
+ &s\text{ not visible}&1/m\\[2pt]
+\text{Strict Condorcet winner}& B\text{ not visible}&1/m\\
+ &B\text{ visible},\ m\ge4 &1/(m-1)\\
+ &B\text{ visible},\ m\le3 &1
+\end{array}
+\]
+The negative positional result holds even for profiles with a unique maximizer. For $m\ge3$, some admissible kernel at bandwidth $t$ makes Borda visible if and only if $m\le4t-1$.
+\end{theorem}
+
+Here worst case means the infimum over profiles in the indicated domain, for one algorithm, followed by the supremum over algorithms. All stated guarantees are attained. The impossibility statements have a common proof: several profiles display one table but have different unique winners. If there are $h$ such winners, the probabilities assigned to them at this table sum to at most one, so one profile has success at most $1/h$.
+
+\paragraph{Prior results.}
+For general kernels, Theorems 4.4 and 5.5 of \cite{mv} treat $m\ge6$ and $t\le m/2-2$, with a Borda exception in the Condorcet result. Their Theorems 4.6 and 5.3 already cover all bandwidths for \emph{uniform} kernels at $m\ge6$ and $m\ge13$, respectively. The positive formula for visible scores and the mean-score obstruction below come from their Lemma 4.3 and Appendix H. Our contribution is an unrestricted perturbation for invisible scores, a matching construction in the Borda exception, and a characterization of when the exception can occur. Related work considers different observations. Daugherty et al.\ \cite{demo} study score recovery from pair-comparison maps on full or top-truncated rankings. Halpern et al.\ \cite{hht} use indistinguishable profiles for queries giving a chosen subset's ranking distribution, which already reveals full pairwise comparisons for subsets of size two. Shah and Yu \cite{sy} study how many next-best queries to individuals it takes to determine an election outcome.
+
+\section{A perturbation depending on one rank}
+
+The off-diagonal incoming mass at $a$ is $I_a=\sum_{u\ne a}Q_{ua}=\E_D P_{\sigma(a)}$. Hence a visible score normalized to $s_m=0$ is
+\begin{equation}\label{eq:recovery}
+ (s_1-\lambda P_1)Q_{aa}+\lambda I_a.
+\end{equation}
+This recovers all scores and therefore the entire set of maximizers. We now give a converse without imposing any bound on the bandwidth.
+
+\begin{lemma}\label{lem:tilt}
+If the normalized vector $s$ is not visible, for each $a\in M$ there is a full-support profile $D_a$ whose feedback table is entrywise $1/m$ and whose unique positional maximizer is $a$. If $s=B$, then $a$ is also the strict Condorcet winner.
+\end{lemma}
+\begin{proof}
+Choose $z\in\mathbb R^m$ such that
+\[
+ z_1=0,\quad \sum_i z_i=0,\quad z\cdot P=0,\quad z\cdot s>0.
+\]
+If $P_j\ne0$ for some $j>1$, then $s_iP_j\ne s_jP_i$ for some $i>1$. Use $P_j(e_i-e_m)-P_i(e_j-e_m)$ or its negative. If every tail column vanishes, use $e_i-e_m$ up to sign for any nonzero tail score.
+
+Put $L=1+\sum_i|z_i|$ and assign
+\[
+ D_a(\sigma)=\frac{L+z_{\sigma(a)}}{m!L}.
+\]
+Each rank occurs equally often at $a$, so the masses sum to one and are strictly positive. The first-place share of $a$ is $1/m$. Its incoming mass is $(\sum_i P_i)/m=(m-1)/m$ since $z\cdot P=0$. All other candidates are exchangeable. Their first-place shares sum to $(m-1)/m$, so they too have diagonal entry $1/m$. The off-diagonal cells in row $a$ are equal and sum to $(m-1)/m$; the same is true in column $a$. In every other row, the remaining $m-2$ cells are equal and sum to $(m-2)/m$. Thus the whole table is fixed, including the diagonal.
+
+The score of $a$ is $(\sum_i s_i)/m+(z\cdot s)/(mL)$, strictly above average. The remaining candidates tie, and the total score is fixed, so $a$ is the unique maximizer. For Borda, the score is also the sum of $a$'s pairwise win probabilities. These are equal by exchangeability of the opponents. Their sum exceeds $(m-1)/2$, so each exceeds $1/2$.
+\end{proof}
+
+This proves both $1/m$ upper bounds on success. Uniform guessing among all candidates always guarantees $1/m$.
+
+\section{Visible Borda and invisible cycles}
+
+Every strict Condorcet winner has Borda score above $(m-1)/2$. If the Borda vector is visible, all scores are known by~\eqref{eq:recovery}, and they sum to $m(m-1)/2$. At least one candidate can therefore be excluded. Guessing uniformly among the remaining $m-1$ candidates guarantees $1/(m-1)$. The next argument shows that the known scores cannot always be used to exclude a second candidate.
+
+\subsection{Two rank triples}
+
+Fix three distinct names $a,b,d$ and three ranks $i<j<k$. Place all outsiders in fixed positions outside these ranks. Define a signed population $T_{ijk}$ supported on the six orders of the three names in the chosen slots. Assign $+1$ to $(a,b,d),(b,d,a),(d,a,b)$ and $-1$ to the other three orders. Its total mass and every single-name rank marginal vanish.
+
+Let $S_{ba}=S_{db}=S_{ad}=1$, set the reverse entries to $-1$ and all other entries to zero. For any matrix $f$ on ranks, the signed sum of $f_{\sigma(u),\sigma(v)}$ against $T_{ijk}$ is
+\begin{equation}\label{eq:cycle}
+ S_{uv}(f_{ji}+f_{kj}+f_{ik}-f_{ij}-f_{jk}-f_{ki}).
+\end{equation}
+For $(u,v)=(b,a)$ this is direct enumeration. Cyclic relabeling and reversal account for the other five ordered pairs. On a diagonal or with an outside name, at most one moving rank is read and the signed sum cancels.
+
+For $f_{xy}=\ind{y<x}$ the coefficient of $S$ in~\eqref{eq:cycle} is $1$; this table counts pairwise wins of the column name over the row name. For $f=p$ the coefficient is
+\[
+ C_{ijk}=p_{ji}+p_{kj}-p_{ki}.
+\]
+
+\begin{lemma}\label{lem:cancel}
+If $m\ge4$ and Borda is visible, there is a signed population $Z_{abd}$ of mass zero that gives zero change in every feedback entry and changes the pairwise win table by $S$.
+\end{lemma}
+\begin{proof}
+Visibility implies $P_i=c(m-i)$ for $i>1$ with $c>0$. As $p_{21}=1$ and $p_{31}+p_{32}=1$, for $k\ge4$ we have $C_{123}-C_{23k}=p_{32}+p_{k2}-p_{k3}$. Consequently
+\[
+ \sum_{k=4}^m(C_{123}-C_{23k})=(m-4)p_{32}+P_2-P_3>0.
+\]
+Choose $k$ with $\Delta=C_{123}-C_{23k}>0$ and set
+\[
+ Z_{abd}=\frac{C_{123}T_{23k}-C_{23k}T_{123}}{\Delta}.
+\]
+The outsiders can be placed independently for the two triples. Equation~\eqref{eq:cycle} gives the claimed effects.
+\end{proof}
+
+\subsection{A common table with all but one winner possible}
+
+Fix $d$ to exclude and set $Z_a=\sum_{b\notin\{a,d\}}Z_{abd}$ for $a\ne d$, with $Z_d=0$. Put $R=1+2\sum_{a,\sigma}|Z_a(\sigma)|$ and use the raw masses
+\[
+ W_a(\sigma)=R(1+\ind{\sigma(d)=m})+Z_a(\sigma).
+\]
+All are positive, the normalizer is $R(m!+(m-1)!)$, and every normalized population gives the same $Q$. For $a\ne d$, exchangeability in the baseline makes $a$ tie every $b\notin\{a,d\}$. The perturbation increases each such win-minus-loss margin by two units before normalization: only $Z_{abd}$ contributes to the comparison with $b$. Against $d$ the baseline gives $a$ a margin of $R(m-1)!$; the signed change has absolute value at most $2\sum_\sigma|Z_a(\sigma)|<R$. Thus $a$ is a strict Condorcet winner. This gives the matching $1/(m-1)$ impossibility.
+
+\subsection{Two and three candidates}
+
+For two candidates, first-place shares give the pairwise probabilities. For $m=3$, visibility of $B$ means $p_{32}>0$. Write $F_a=Q_{aa}$ and $L_b=1+F_b-\B(b)$ for the first-place share of $a$ and the last-place share of $b$. For $a\ne b$ let $x$ and $y$ be the probabilities that $b$ is last and $a$ is second or first, respectively. Then $x+y=L_b$ and $Q_{ba}=F_a+p_{32}(x-y)$. Therefore
+\[
+ \Prob_D[\sigma(a)<\sigma(b)]=F_a+\frac12\left(L_b+\frac{Q_{ba}-F_a}{p_{32}}\right).
+\]
+All pairwise probabilities are recoverable. When $p_{32}=0$ Lemma~\ref{lem:tilt} applies instead.
+
+\section{The sharp bandwidth threshold}
+
+The classification so far is for each specified kernel. We now determine exactly which bandwidths allow any exception to the $1/m$ impossibility for the Condorcet objective.
+
+\begin{lemma}\label{lem:prefix}
+Let $n=m-1$ and let $P_1,\ldots,P_n$ be nonnegative with sum $n$. These off-diagonal incoming masses are realizable by a $t$-improvement kernel if and only if the cumulative masses $A_j=\sum_{\ell=1}^j P_\ell$ satisfy
+\begin{equation}\label{eq:prefix}
+ j\le A_j\le j+t-1 \qquad (1\le j\le n).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Ignore the top self-response. Query positions $2,\ldots,j+1$ must answer in the first $j$ columns, and positions larger than $j+t$ cannot answer there. This proves necessity. Conversely set $A_0=0$ and take
+\[
+ p_{ij}=\text{length}\big([i-2,i-1)\cap[A_{j-1},A_j)\big)
+ \qquad(2\le i\le m,\ 1\le j\le n).
+\]
+Both partitions cover $[0,n)$, giving all required sums. A positive overlap implies $i-1>A_{j-1}\ge j-1$ and $i-2<A_j\le j+t-1$. Integrality gives $j<i\le j+t$. This proves admissibility.
+\end{proof}
+
+\begin{proof}[Proof of the bandwidth assertion in Theorem~\ref{thm:main}]
+Assume $m\ge3$. Visibility of $B$ requires $P_j=c(m-j)$ for $2\le j\le n$ and some $c>0$. The first column is determined by the total. Since $P_1\ge1$, we have $c\le2/n$. For $j=1,\ldots,n$ write $r=m-j$, so that $A_j=n-cr(r-1)/2$.
+
+If $m\ge4t$, take $r=2t$ in the upper bound of~\eqref{eq:prefix}. It requires $ct(2t-1)\ge t$, impossible since $n>4t-2$.
+
+If $m\le4t-1$, choose $c=2/n$, yielding $P_1=1$. The lower prefix inequalities follow from $r\le n$. The upper ones reduce to $r(r-1)\ge n(r-t)$, immediate for $r\le t$. For $r>t$ we have
+\[
+ r(r-1)-n(r-t)\ge r(r-1)-(4t-2)(r-t)
+   =(r-2t)(r-2t+1)\ge0.
+\]
+The last step uses consecutive integers. Lemma~\ref{lem:prefix} realizes this choice with rational entries. This proves the stated threshold.
+\end{proof}
+
+For example, with $t=2$ and $m=7$, the allowed column sums are realized by the following rows, in units of $1/6$, omitting the top self-response:
+\[
+\begin{array}{c|rrrrrr}
+ i\backslash j &1&2&3&4&5&6\\ \hline
+2&6&0&0&0&0&0\\
+3&0&6&0&0&0&0\\
+4&0&4&2&0&0&0\\
+5&0&0&6&0&0&0\\
+6&0&0&0&6&0&0\\
+7&0&0&0&0&4&2
+\end{array}
+\]
+This kernel is not monotone in distance: $p_{42}>p_{43}$. The existence threshold refers to the stated axioms, not to a monotone subclass. Thus seven candidates with this kernel permit success $1/6$, whereas at eight candidates every bandwidth-two kernel has optimal Condorcet success $1/8$.
+
+\section{Scope and exact checks}
+
+The question concerns one known common kernel, truthful reporting and the exact matrix~\eqref{eq:observation}. We do not address heterogeneous kernels, hybrid elicitation, strategic behavior or sample complexity. The upper guarantees for the second objective assume a strict Condorcet winner exists; they do not compute an arbitrary voting rule away from that promise.
+
+For rational kernels all negative examples can be realized by finite electorates, even if the positional score values are real. The vector in Lemma~\ref{lem:tilt} can be chosen rational up to a sign, and the coefficients of the signed cycles in Lemma~\ref{lem:cancel} are rational as well. Clearing denominators gives integer ballot counts.
+
+The accompanying programs recompute the exact feedback and pairwise wins of explicit profiles, check every matrix coefficient in~\eqref{eq:cycle} through eight ranks, and compare integer interval allocations with the prefix and cut criteria for every $3\le m\le100$ and $1\le t<m$. An independent row-space calculation uses exact integer elimination on 66 matrices through six candidates. These calculations check the constructions; the proofs do not depend on a finite search.
+
+\paragraph{Formal verification and AI assistance.}
+Lean~4.33.1 with Mathlib checks the positional and strict Condorcet classifications and the bandwidth threshold in indexed matrix coordinates. The coordinate identification, the finite-electorate observation and the comparison with prior work are paper arguments. AI systems were used extensively in developing the proofs, drafting the text, writing the formalization and tests, and checking the arguments. This independent preprint has not been externally peer reviewed.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{mv}
+E. Micha and V. Varsamis.
+\href{https://proceedings.mlr.press/v267/micha25a.html}{Computing Voting Rules with Improvement Feedback}.
+\emph{Proceedings of the 42nd International Conference on Machine Learning}, PMLR 267 (2025), 44106--44133. See \href{https://raw.githubusercontent.com/mlresearch/v267/main/assets/micha25a/micha25a.pdf\#page=9}{\S7, p.~9}.
+
+\bibitem{hht}
+D. Halpern, S. Hossain and J. Tucker-Foltz.
+\href{https://www.jamie.tuckerfoltz.com/Papers/2024-04-VoteQuery/main.pdf}{Computing Voting Rules with Elicited Incomplete Votes}.
+\emph{Proceedings of the 25th ACM Conference on Economics and Computation}, 2024, 941--963.
+
+\bibitem{demo}
+Z. Daugherty, A. K. Eustis, G. Minton and M. E. Orrison.
+\href{https://arxiv.org/abs/0712.2837}{Voting, the Symmetric Group, and Representation Theory}.
+\emph{American Mathematical Monthly}, 116(8):667--687, 2009.
+
+\bibitem{sy}
+N. Shah and Z. Yu.
+\href{https://proceedings.mlr.press/v337/shah26a.html}{The Art of Calling the Winner by Asking Just Enough Questions}.
+\emph{Proceedings of the 42nd Conference on Uncertainty in Artificial Intelligence}, PMLR 337 (2026), 6149--6164.
+\end{thebibliography}
+\end{document}

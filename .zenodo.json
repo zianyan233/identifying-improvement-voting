@@ -1,0 +1,22 @@
+{
+  "title": "Identifying Voting Winners from Improvement Feedback",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "We answer the first question in Section 7 of Micha and Varsamis (ICML 2025) under their Section 2 observation model. For a fixed known rank kernel and exact response probabilities, a positional maximizer is identifiable precisely for scores in the span of the constant vector, plurality and the incoming column masses. Otherwise the optimal worst-case success probability is 1/m. Under a strict Condorcet winner promise the same bound holds unless Borda is visible. In that case it is 1/(m−1) for m ≥ 4 and one for m ≤ 3. For m ≥ 3 and 1 ≤ t < m, some admissible kernel makes Borda visible if and only if m ≤ 4t−1. This independent preprint includes Lean proofs and exact verification scripts. AI assistance was used in the research, writing, formalization and review.",
+  "creators": [
+    {
+      "name": "Wang, Yuanhongde",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "computational social choice",
+    "voting rules",
+    "improvement feedback",
+    "Condorcet winner",
+    "positional scoring rules",
+    "Lean 4"
+  ]
+}
