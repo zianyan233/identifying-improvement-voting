@@ -1,0 +1,28 @@
+{
+  "title": "Identifying Voting Winners from Improvement Feedback",
+  "status": "preprint",
+  "date": "2026-12-13",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "name": "Yuanhongde Wang",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "zenodoDoi": "10.5281/zenodo.25155142",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "license": "MIT",
+  "problemSources": [
+    {
+      "label": "Micha–Varsamis, ICML 2025, §7 first question (p. 9)",
+      "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/micha25a/micha25a.pdf#page=9"
+    },
+    {
+      "label": "Source paper in PMLR",
+      "url": "https://proceedings.mlr.press/v267/micha25a.html"
+    }
+  ],
+  "verification": "Lean 4 checks the identifiability theorems in the abstract ballot model and the bandwidth threshold in rank coordinates. The interface and finite-electorate interpretation are described in the manuscript.",
+  "aiDisclosure": "AI systems were used extensively for research, writing, formalization, exact tests and review."
+}
